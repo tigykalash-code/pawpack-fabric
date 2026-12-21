@@ -11,5 +11,5 @@ Fabric mod for Minecraft 26.3. Adds a dyeable backpack with 27-slot storage to t
 - Remove with shears only when all 27 slots are empty.
 - Backpack contents and dye color are preserved on removal and on wolf death.
 
-## Texture and color fix (0.3.7)
-Rebuilt the 64x64 PNG atlas as a valid PNG and checked the PNG stream. The previous 0.3.6 atlas was malformed and could not be fully decoded. UVs now point to distinct tiles for canvas, leather, flap, strap, clasp and bedroll. Only the two outward-facing canvas panels carry tint index 0. The neutral canvas base and less red-biased default dye value prevent the natural backpack from becoming reddish. Explicitly dyed red packs remain red by design.
+## Texture and tint fix (0.3.8)
+Replaced the malformed 0.3.6/0.3.7 PNG with a newly generated 64x64 pixel-art atlas. UVs reference separate tiles for canvas, leather, flap, strap, buckle and bedroll. Only the two outward-facing canvas panels carry tint index 0. The natural default tint is muted sand (#A69A82), avoiding a red-biased natural fabric color. An explicitly red-dyed backpack remains red as expected.
