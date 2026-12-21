@@ -9,16 +9,15 @@ Fabric mod for Minecraft 26.3: wearable storage backpack for tamed wolves.
 - Normal empty-hand right-click is left to vanilla (sit/stand).
 
 ## Source and builds
-The complete Gradle project is included in [pawpack-fabric-source.tar.gz](pawpack-fabric-source.tar.gz).
-Extract it, open the `pawpack-fabric` folder as a Gradle project, and build with Java 25 and Gradle 9.6.0:
+The Gradle project is stored in [pawpack-fabric-source.tar.gz.base64](pawpack-fabric-source.tar.gz.base64). Decode and extract it, then build with Java 25 and Gradle 9.6.0:
 
 ```sh
-tar -xzf pawpack-fabric-source.tar.gz
+base64 --decode pawpack-fabric-source.tar.gz.base64 | tar -xz
 cd pawpack-fabric
 gradle --no-daemon clean build
 ```
 
-The GitHub Actions workflow builds this source on pushes to `main`, pull requests, and manual dispatch. Download the resulting JAR from the workflow run's **Artifacts** section.
+The GitHub Actions workflow validates and extracts the archive, builds the mod on pushes to `main`, pull requests, and manual dispatch, then publishes the JAR in the run's **Artifacts** section.
 
 ## Project status
 Initial implementation snapshot. CI compilation and an in-game test are still required before considering this a release build.
