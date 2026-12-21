@@ -26,11 +26,11 @@ import org.joml.Matrix4f;
  */
 public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderState, WolfModel> {
     // Distance from the wolf's centre to the centre of each side chest.
-    private static final float SIDE_OFFSET = 0.285F;
+    private static final float SIDE_OFFSET = 0.37F;
     // The chest model is one block wide; this makes each pannier about 0.20 blocks.
     private static final float PACK_SCALE = 0.205F;
-    private static final float PACK_Y_OFFSET = -0.075F;
-    private static final float PACK_Z_OFFSET = 0.025F;
+    private static final float PACK_Y_OFFSET = -0.12F;
+    private static final float PACK_Z_OFFSET = 0.0F;
 
     private final ItemModelResolver itemModelResolver;
 
@@ -106,7 +106,8 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
         float outwardYaw = side > 0.0F
                 ? (float) (-Math.PI / 2.0)
                 : (float) (Math.PI / 2.0);
-        poseStack.mulPose(new Matrix4f().rotationY(outwardYaw));
+        // User-requested 180-degree turn around the vertical (Y) axis.
+        poseStack.mulPose(new Matrix4f().rotationY(outwardYaw + (float) Math.PI));
 
         poseStack.scale(PACK_SCALE, PACK_SCALE, PACK_SCALE);
         chestState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
