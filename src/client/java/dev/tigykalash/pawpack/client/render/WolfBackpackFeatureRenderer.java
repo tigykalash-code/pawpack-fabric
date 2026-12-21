@@ -43,8 +43,10 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
         ((AdultWolfModelAccessor) (Object) adultWolfModel).pawpack$getUpperBody().translateAndRotate(poseStack);
         // Cancel the wolf body pivot's 90-degree X rotation so the bags stay upright.
         poseStack.mulPose(new Matrix4f().rotationX((float) (-Math.PI / 2.0)));
-        // Nudge the harness slightly to the wolf's right for a centered fit.
-        poseStack.translate(0.04D, 0.0D, 0.0D);
+        // Move the harness a little farther to the wolf's right before rotating it.
+        poseStack.translate(0.075D, 0.0D, 0.0D);
+        // Turn the complete harness 180 degrees around the vertical (Y) axis.
+        poseStack.mulPose(new Matrix4f().rotationY((float) Math.PI));
         harnessState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
         poseStack.popPose();
     }
