@@ -1,7 +1,6 @@
 package dev.tigykalash.pawpack.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
 import dev.tigykalash.pawpack.client.BackpackRenderStateAccess;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -12,6 +11,7 @@ import net.minecraft.client.renderer.item.ItemModelResolver;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.joml.Matrix4f;
 import net.minecraft.client.model.animal.wolf.WolfModel;
 
 public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderState, WolfModel> {
@@ -63,7 +63,7 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
 
         poseStack.pushPose();
         poseStack.translate(side * 0.245D, 0.405D, 0.015D);
-        poseStack.mulPose(Axis.YP.rotationDegrees(side > 0.0F ? 90.0F : -90.0F));
+        poseStack.mulPose(new Matrix4f().rotationY(side > 0.0F ? (float) (Math.PI / 2.0) : (float) (-Math.PI / 2.0)));
         poseStack.scale(0.48F, 0.48F, 0.48F);
         packState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
         poseStack.popPose();
