@@ -5,5 +5,6 @@
   "message.pawpack.already_equipped": "На собаке уже есть рюкзак.",
   "message.pawpack.equipped": "Рюкзак надет.",
   "message.pawpack.not_empty": "Сначала освободите рюкзак собаки",
+  "message.pawpack.baby": "Нельзя надевать рюкзак на щенков.",
   "message.pawpack.removed": "Рюкзак снят."
 }
