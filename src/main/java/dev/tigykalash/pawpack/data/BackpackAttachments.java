@@ -24,7 +24,7 @@ public final class BackpackAttachments {
             PawPack.id("backpack_stack"),
             builder -> builder.initializer(() -> ItemStack.EMPTY)
                     .persistent(ItemStack.OPTIONAL_CODEC)
-                    .syncWith(ItemStack.OPTIONAL_PACKET_CODEC, (player, target) -> true)
+                    .syncWith(ItemStack.OPTIONAL_STREAM_CODEC, (player, target) -> true)
     );
 
     public static final AttachmentType<List<ItemStack>> CONTENTS = AttachmentRegistry.create(
