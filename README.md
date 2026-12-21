@@ -1,33 +1,15 @@
 # PawPack
 
-A Fabric mod for Minecraft 26.3 that adds a wearable, dyeable custom saddlebag harness with 27-slot storage to tamed adult wolves.
+Fabric mod for Minecraft 26.3. Adds a dyeable backpack with 27-slot storage to tamed adult wolves.
 
 ## Features
+- Equip only on tamed adult wolves. Puppies cannot wear backpacks.
+- Shift + right-click with an empty hand to open the 27-slot inventory.
+- Custom PawPack model: two independent side pouches, leather flaps and buckles, top harness straps and a compact bedroll.
+- Only the outward-facing fabric panels are dyeable. The dog's fur, inner pouch faces, leather trim and metal details are not tinted.
+- Supports all 16 standard Minecraft dye colors.
+- Remove with shears only when all 27 slots are empty.
+- Backpack contents and dye color are preserved when removed or when the wolf dies.
 
-- Equip a backpack on a tamed adult wolf you own. Puppies cannot wear backpacks.
-- The backpack opens as a 27-slot inventory with Shift + right-click using an empty hand.
-- Uses the supplied Blockbench model: twin side pouches, harness straps, top bedroll, bone holder and buckles.
-- The model follows the wolf's animated upper body.
-- Only the two main pouch fabric surfaces are dyeable. Straps, buckles, flaps and decorative pieces keep their original texture colors.
-- The neutral fabric texture prevents the default brown tint from turning the pouches red; all 16 standard Minecraft dyes remain supported.
-- Remove the backpack with shears only after all 27 slots are empty. The warning is: "Сначала освободите рюкзак собаки".
-- The backpack's color is preserved when equipping it, removing it, or dropping it when the wolf dies.
-- Empty-hand right-click without Shift is left to vanilla wolf sit/stand behaviour.
-
-## Model conversion
-
-The supplied `wolf_saddlebags_v2.bbmodel` was converted from all 40 original cuboids with their face UVs preserved. Its Blockbench root pivot `[0, 11, 2]` is aligned to the item-model centre `[8, 8, 8]`. The pouch sides therefore align with the wolf's lateral axis and the front/back strap with its body length.
-
-## Build
-
-Requires Java 25 and Gradle 9.9. In the repository root, run:
-
-```sh
-gradle --no-daemon clean build
-```
-
-The JAR is generated in `build/libs/`. GitHub Actions builds it on pushes to `main`, pull requests and manual dispatch; download the JAR from the run's **Artifacts** section.
-
-## Version 0.3.3
-
-Corrects the Blockbench coordinate and pivot conversion, preserves all original 40 cuboids and UVs, and neutralizes the dyeable pouch fabric so the default brown dye tint renders as brown rather than red.
+## Model and tint fix (0.3.6)
+Replaces the previous Blockbench conversion with an original symmetric side-pouch model. The previous model marked all six faces of each pouch body as dyeable, which could place tinted faces against the wolf's body. The new model marks only the two outward-facing pouch panels with tint index 0. Its fabric base is neutral white so the Minecraft dye color is applied predictably; leather, straps, buckles and bedroll retain separate natural textures.

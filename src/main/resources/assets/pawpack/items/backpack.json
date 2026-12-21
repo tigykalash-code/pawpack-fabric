@@ -1,11 +1,11 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "pawpack:item/wolf_saddlebags",
+    "model": "pawpack:item/dog_saddlebags",
     "tints": [
       {
         "type": "minecraft:dye",
-        "default": -6256016
+        "default": 11106379
       }
     ]
   }
