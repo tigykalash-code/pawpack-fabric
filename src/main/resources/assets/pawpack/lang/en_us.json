@@ -5,5 +5,6 @@
   "message.pawpack.already_equipped": "This wolf already has a backpack.",
   "message.pawpack.equipped": "Backpack equipped.",
   "message.pawpack.not_empty": "Empty the dog's backpack first.",
+  "message.pawpack.baby": "Backpacks cannot be equipped on baby wolves.",
   "message.pawpack.removed": "Backpack removed."
 }
