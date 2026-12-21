@@ -4,12 +4,12 @@ Fabric mod for Minecraft 26.3. Adds a dyeable backpack with 27-slot storage to t
 
 ## Features
 - Equip only on tamed adult wolves. Puppies cannot wear backpacks.
-- Shift + right-click with an empty hand to open the 27-slot inventory.
-- Custom PawPack model: two independent side pouches, leather flaps and buckles, top harness straps and a compact bedroll.
-- Only the outward-facing fabric panels are dyeable. The dog's fur, inner pouch faces, leather trim and metal details are not tinted.
+- Shift + right-click with an empty hand to open 27-slot storage.
+- Two custom side pouches with leather flaps, gold clasps, back straps and a top bedroll.
 - Supports all 16 standard Minecraft dye colors.
+- Only the two outward-facing fabric panels are dyeable. Leather, straps, buckles and bedroll are not tinted.
 - Remove with shears only when all 27 slots are empty.
-- Backpack contents and dye color are preserved when removed or when the wolf dies.
+- Backpack contents and dye color are preserved on removal and on wolf death.
 
-## Model and tint fix (0.3.6)
-Replaces the previous Blockbench conversion with an original symmetric side-pouch model. The previous model marked all six faces of each pouch body as dyeable, which could place tinted faces against the wolf's body. The new model marks only the two outward-facing pouch panels with tint index 0. Its fabric base is neutral white so the Minecraft dye color is applied predictably; leather, straps, buckles and bedroll retain separate natural textures.
+## Texture and color fix (0.3.7)
+Rebuilt the 64x64 PNG atlas as a valid PNG and checked the PNG stream. The previous 0.3.6 atlas was malformed and could not be fully decoded. UVs now point to distinct tiles for canvas, leather, flap, strap, clasp and bedroll. Only the two outward-facing canvas panels carry tint index 0. The neutral canvas base and less red-biased default dye value prevent the natural backpack from becoming reddish. Explicitly dyed red packs remain red by design.
