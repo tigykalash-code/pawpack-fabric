@@ -72,7 +72,12 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
         if (getParentModel() instanceof AdultWolfModel adultWolfModel) {
             // Follow the animated upper body so the chests stay attached while the wolf sits or moves.
             ModelPart upperBody = ((AdultWolfModelAccessor) (Object) adultWolfModel).pawpack$getUpperBody();
-            upperBody.translateAndRotate(poseStack);
+            // Use the upper-body pivot and yaw, but intentionally ignore pitch and roll.
+            // This keeps each chest upright even while the wolf sits or bends.
+            poseStack.translate(upperBody.x / 16.0F, upperBody.y / 16.0F, upperBody.z / 16.0F);
+            if (upperBody.yRot != 0.0F) {
+                poseStack.mulPose(new Matrix4f().rotationY(upperBody.yRot));
+            }
             poseStack.translate(side * SIDE_OFFSET, -0.08D, 0.04D);
         } else {
             // Safe fallback for baby wolf models.
