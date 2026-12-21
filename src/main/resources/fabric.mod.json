@@ -3,7 +3,7 @@
   "id": "pawpack",
   "version": "${version}",
   "name": "PawPack",
-  "description": "Wearable backpacks and 27-slot storage for tamed wolves.",
+  "description": "Wearable, dyeable side backpacks and 27-slot storage for tamed wolves.",
   "authors": ["tigykalash-code"],
   "contact": {
     "sources": "https://github.com/tigykalash-code/pawpack-fabric",
@@ -12,8 +12,12 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.tigykalash.pawpack.PawPack"]
+    "main": ["dev.tigykalash.pawpack.PawPack"],
+    "client": ["dev.tigykalash.pawpack.client.PawPackClient"]
   },
+  "mixins": [
+    "pawpack.client.mixins.json"
+  ],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.3",
