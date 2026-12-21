@@ -6,7 +6,6 @@ import dev.tigykalash.pawpack.mixin.client.AdultWolfModelAccessor;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.animal.wolf.AdultWolfModel;
 import net.minecraft.client.model.animal.wolf.WolfModel;
-import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -16,13 +15,8 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/**
- * Draws one unified saddlebag harness: a pouch on each flank, joined by
- * a leather strap across the wolf's back. The model itself contains both bags.
- */
+/** Renders the supplied Blockbench saddlebag harness on an adult wolf. */
 public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderState, WolfModel> {
-    private static final float HARNESS_SCALE = 0.72F;
-
     private final ItemModelResolver itemModelResolver;
 
     public WolfBackpackFeatureRenderer(
@@ -43,12 +37,8 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
             float xRot
     ) {
         ItemStack backpack = ((BackpackRenderStateAccess) state).pawpack$getBackpack();
-        if (backpack == null || backpack.isEmpty()) {
-            return;
-        }
-
-        // New packs cannot be equipped on puppies. Skip their smaller model as well.
-        if (!(getParentModel() instanceof AdultWolfModel adultWolfModel)) {
+        if (backpack == null || backpack.isEmpty()
+                || !(getParentModel() instanceof AdultWolfModel adultWolfModel)) {
             return;
         }
 
@@ -56,7 +46,6 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
         itemModelResolver.appendItemLayers(
                 harnessState,
                 backpack,
-                // NONE prevents an item-in-hand/fixed-display transform from rotating the harness.
                 ItemDisplayContext.NONE,
                 Minecraft.getInstance().level,
                 null,
@@ -64,15 +53,10 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
         );
 
         poseStack.pushPose();
-
-        // Attach the complete saddlebag set to the animated torso.
-        // Both side pouches and the connecting strap therefore move as one piece.
-        ModelPart upperBody = ((AdultWolfModelAccessor) (Object) adultWolfModel).pawpack$getUpperBody();
-        upperBody.translateAndRotate(poseStack);
-
-        poseStack.scale(HARNESS_SCALE, HARNESS_SCALE, HARNESS_SCALE);
+        ((AdultWolfModelAccessor) (Object) adultWolfModel)
+                .pawpack$getUpperBody()
+                .translateAndRotate(poseStack);
         harnessState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
-
         poseStack.popPose();
     }
 }
