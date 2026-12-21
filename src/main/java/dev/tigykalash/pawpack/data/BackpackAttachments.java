@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import dev.tigykalash.pawpack.PawPack;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentRegistry;
 import net.fabricmc.fabric.api.attachment.v1.AttachmentType;
-import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
@@ -17,7 +16,6 @@ public final class BackpackAttachments {
             PawPack.id("backpack_equipped"),
             builder -> builder.initializer(() -> false)
                     .persistent(Codec.BOOL)
-                    .syncWith(ByteBufCodecs.BOOL, (player, target) -> true)
     );
 
     public static final AttachmentType<List<ItemStack>> CONTENTS = AttachmentRegistry.create(
