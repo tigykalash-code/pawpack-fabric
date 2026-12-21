@@ -15,47 +15,31 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 
-/** Renders the supplied Blockbench saddlebag harness on an adult wolf. */
+/** Renders the Blockbench saddlebag model using the wolf upper-body pivot. */
 public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderState, WolfModel> {
     private final ItemModelResolver itemModelResolver;
 
-    public WolfBackpackFeatureRenderer(
-            RenderLayerParent<WolfRenderState, WolfModel> parent,
-            ItemModelResolver itemModelResolver
-    ) {
+    public WolfBackpackFeatureRenderer(RenderLayerParent<WolfRenderState, WolfModel> parent, ItemModelResolver itemModelResolver) {
         super(parent);
         this.itemModelResolver = itemModelResolver;
     }
 
     @Override
-    public void submit(
-            PoseStack poseStack,
-            SubmitNodeCollector submitNodeCollector,
-            int lightCoords,
-            WolfRenderState state,
-            float yRot,
-            float xRot
-    ) {
+    public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords,
+                       WolfRenderState state, float yRot, float xRot) {
         ItemStack backpack = ((BackpackRenderStateAccess) state).pawpack$getBackpack();
-        if (backpack == null || backpack.isEmpty()
-                || !(getParentModel() instanceof AdultWolfModel adultWolfModel)) {
+        if (backpack == null || backpack.isEmpty() || !(getParentModel() instanceof AdultWolfModel adultWolfModel)) {
             return;
         }
 
         ItemStackRenderState harnessState = new ItemStackRenderState();
-        itemModelResolver.appendItemLayers(
-                harnessState,
-                backpack,
-                ItemDisplayContext.NONE,
-                Minecraft.getInstance().level,
-                null,
-                0
-        );
+        itemModelResolver.appendItemLayers(harnessState, backpack, ItemDisplayContext.NONE,
+                Minecraft.getInstance().level, null, 0);
 
         poseStack.pushPose();
-        ((AdultWolfModelAccessor) (Object) adultWolfModel)
-                .pawpack$getUpperBody()
-                .translateAndRotate(poseStack);
+        // Blockbench pivot [0, 11, 2] maps to item-model centre [8, 8, 8].
+        // This preserves the lateral X axis and front/back Z axis of the wolf.
+        ((AdultWolfModelAccessor) (Object) adultWolfModel).pawpack$getUpperBody().translateAndRotate(poseStack);
         harnessState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
         poseStack.popPose();
     }
