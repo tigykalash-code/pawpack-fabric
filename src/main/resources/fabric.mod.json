@@ -12,15 +12,8 @@
   "license": "MIT",
   "environment": "*",
   "entrypoints": {
-    "main": ["dev.tigykalash.pawpack.PawPack"],
-    "client": ["dev.tigykalash.pawpack.client.PawPackClient"]
+    "main": ["dev.tigykalash.pawpack.PawPack"]
   },
-  "mixins": [
-    {
-      "config": "pawpack.client.mixins.json",
-      "environment": "client"
-    }
-  ],
   "depends": {
     "fabricloader": ">=0.20.1",
     "minecraft": "~26.3",
