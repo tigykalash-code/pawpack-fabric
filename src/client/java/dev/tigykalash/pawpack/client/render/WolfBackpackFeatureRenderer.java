@@ -18,8 +18,8 @@ import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 
 public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderState, WolfModel> {
-    private static final float SIDE_OFFSET = 0.235F;
-    private static final float PACK_SCALE = 0.43F;
+    private static final float SIDE_OFFSET = 0.31F;
+    private static final float PACK_SCALE = 0.36F;
 
     private final ItemModelResolver itemModelResolver;
 
@@ -73,10 +73,10 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
             // Follow the animated upper body so the chests stay attached while the wolf sits or moves.
             ModelPart upperBody = ((AdultWolfModelAccessor) (Object) adultWolfModel).pawpack$getUpperBody();
             upperBody.translateAndRotate(poseStack);
-            poseStack.translate(side * SIDE_OFFSET, 0.0D, 0.09D);
+            poseStack.translate(side * SIDE_OFFSET, -0.08D, 0.04D);
         } else {
             // Safe fallback for baby wolf models.
-            poseStack.translate(side * SIDE_OFFSET, 0.12D, 0.10D);
+            poseStack.translate(side * SIDE_OFFSET, 0.04D, 0.04D);
         }
 
         // Turn the latch toward the outside of each flank.
