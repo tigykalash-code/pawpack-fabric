@@ -46,7 +46,7 @@ public final class WolfBackpackInteractions {
         ItemStack held = player.getItemInHand(hand);
         boolean equipped = wolf.getAttachedOrElse(BackpackAttachments.EQUIPPED, false);
 
-        // Equip backpack with right click.
+        // Equip either the plain backpack or a dyed one.
         if (held.is(ModItems.BACKPACK)) {
             if (!wolf.isTame()) {
                 return InteractionResult.PASS;
@@ -63,7 +63,10 @@ public final class WolfBackpackInteractions {
                 return InteractionResult.SUCCESS;
             }
 
+            ItemStack equippedBackpack = held.copy();
+            equippedBackpack.setCount(1);
             wolf.setAttached(BackpackAttachments.EQUIPPED, true);
+            wolf.setAttached(BackpackAttachments.BACKPACK_STACK, equippedBackpack);
             wolf.setAttached(BackpackAttachments.CONTENTS, BackpackAttachments.emptyContents());
             if (!player.getAbilities().instabuild) {
                 held.shrink(1);
@@ -86,9 +89,10 @@ public final class WolfBackpackInteractions {
                 return InteractionResult.SUCCESS;
             }
 
+            ItemStack backpack = getBackpackStack(wolf);
             wolf.removeAttached(BackpackAttachments.EQUIPPED);
+            wolf.removeAttached(BackpackAttachments.BACKPACK_STACK);
             wolf.removeAttached(BackpackAttachments.CONTENTS);
-            ItemStack backpack = new ItemStack(ModItems.BACKPACK);
             ServerLevel serverLevel = (ServerLevel) level;
             if (!player.getInventory().add(backpack)) {
                 wolf.spawnAtLocation(serverLevel, backpack);
@@ -124,6 +128,15 @@ public final class WolfBackpackInteractions {
         return InteractionResult.PASS;
     }
 
+    private static ItemStack getBackpackStack(Wolf wolf) {
+        ItemStack stored = wolf.getAttachedOrElse(BackpackAttachments.BACKPACK_STACK, ItemStack.EMPTY);
+        if (stored.isEmpty()) {
+            // Backwards compatibility for wolves already equipped in version 0.1.2.
+            return new ItemStack(ModItems.BACKPACK);
+        }
+        return stored.copy();
+    }
+
     private static boolean isInventoryEmpty(Wolf wolf) {
         List<ItemStack> contents = wolf.getAttachedOrCreate(BackpackAttachments.CONTENTS);
         for (ItemStack stack : contents) {
@@ -141,13 +154,14 @@ public final class WolfBackpackInteractions {
             return;
         }
 
-        wolf.spawnAtLocation(serverLevel, new ItemStack(ModItems.BACKPACK));
+        wolf.spawnAtLocation(serverLevel, getBackpackStack(wolf));
         for (ItemStack stack : wolf.getAttachedOrCreate(BackpackAttachments.CONTENTS)) {
             if (!stack.isEmpty()) {
                 wolf.spawnAtLocation(serverLevel, stack.copy());
             }
         }
         wolf.removeAttached(BackpackAttachments.EQUIPPED);
+        wolf.removeAttached(BackpackAttachments.BACKPACK_STACK);
         wolf.removeAttached(BackpackAttachments.CONTENTS);
     }
 
