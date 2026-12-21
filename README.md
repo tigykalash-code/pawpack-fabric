@@ -14,7 +14,7 @@ Fabric mod for Minecraft 26.3. Adds a dyeable backpack with 27-slot storage to t
 - Remove with shears only when all 27 slots are empty.
 - Backpack contents and dye color are preserved on removal and on wolf death.
 
-## Exact color recipes (0.4.0)
+## Fixed color recipes
 The old `minecraft:crafting_dye` recipe has been removed because it blends input colors. It is replaced by 16 explicit shapeless recipes, each requiring one backpack and exactly one vanilla dye. Each recipe outputs one backpack with that dye's fixed vanilla RGB value in `minecraft:dyed_color`. A later dyeing operation replaces the previous color; it does not mix with it.
 
 The 16 options are white, orange, magenta, light blue, yellow, lime, pink, gray, light gray, cyan, purple, blue, brown, green, red and black.
