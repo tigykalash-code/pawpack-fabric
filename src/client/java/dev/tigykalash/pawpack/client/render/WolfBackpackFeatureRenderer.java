@@ -2,7 +2,11 @@ package dev.tigykalash.pawpack.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.tigykalash.pawpack.client.BackpackRenderStateAccess;
+import dev.tigykalash.pawpack.mixin.client.AdultWolfModelAccessor;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.model.animal.wolf.AdultWolfModel;
+import net.minecraft.client.model.animal.wolf.WolfModel;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
@@ -12,9 +16,11 @@ import net.minecraft.client.renderer.item.ItemStackRenderState;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
-import net.minecraft.client.model.animal.wolf.WolfModel;
 
 public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderState, WolfModel> {
+    private static final float SIDE_OFFSET = 0.235F;
+    private static final float PACK_SCALE = 0.43F;
+
     private final ItemModelResolver itemModelResolver;
 
     public WolfBackpackFeatureRenderer(
@@ -39,7 +45,7 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
             return;
         }
 
-        // Two miniature chest packs, mounted symmetrically on the wolf's flanks.
+        // Render one miniature chest on each side of the wolf.
         renderSidePack(poseStack, submitNodeCollector, lightCoords, backpack, -1.0F);
         renderSidePack(poseStack, submitNodeCollector, lightCoords, backpack, 1.0F);
     }
@@ -55,16 +61,28 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
         itemModelResolver.appendItemLayers(
                 packState,
                 backpack,
-                ItemDisplayContext.GROUND,
+                ItemDisplayContext.FIXED,
                 Minecraft.getInstance().level,
                 null,
                 0
         );
 
         poseStack.pushPose();
-        poseStack.translate(side * 0.245D, 0.405D, 0.015D);
-        poseStack.mulPose(new Matrix4f().rotationY(side > 0.0F ? (float) (Math.PI / 2.0) : (float) (-Math.PI / 2.0)));
-        poseStack.scale(0.48F, 0.48F, 0.48F);
+
+        if (getParentModel() instanceof AdultWolfModel adultWolfModel) {
+            // Follow the animated upper body so the chests stay attached while the wolf sits or moves.
+            ModelPart upperBody = ((AdultWolfModelAccessor) (Object) adultWolfModel).pawpack$getUpperBody();
+            upperBody.translateAndRotate(poseStack);
+            poseStack.translate(side * SIDE_OFFSET, 0.0D, 0.09D);
+        } else {
+            // Safe fallback for baby wolf models.
+            poseStack.translate(side * SIDE_OFFSET, 0.12D, 0.10D);
+        }
+
+        // Turn the latch toward the outside of each flank.
+        float rotation = side > 0.0F ? (float) (-Math.PI / 2.0) : (float) (Math.PI / 2.0);
+        poseStack.mulPose(new Matrix4f().rotationY(rotation));
+        poseStack.scale(PACK_SCALE, PACK_SCALE, PACK_SCALE);
         packState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
         poseStack.popPose();
     }
