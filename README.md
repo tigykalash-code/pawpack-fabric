@@ -11,16 +11,14 @@ A Fabric mod for Minecraft 26.3 that adds a wearable 27-slot backpack to tamed w
 
 ## Build
 
-Requires Java 25. In the repository root, run:
+Requires Java 25 and Gradle 9.9. In the repository root, run:
 
 ```sh
 gradle --no-daemon clean build
 ```
 
-The JAR is generated in `build/libs/`.
+The JAR is generated in `build/libs/`. GitHub Actions builds it on pushes to `main`, pull requests and manual dispatch; download the JAR from the run's **Artifacts** section.
 
-GitHub Actions builds the project on every push to `main`, pull request and manual dispatch. Download the JAR from the workflow run's **Artifacts** section.
+## Version 0.1.1
 
-## Status
-
-Initial development implementation. CI compilation and an in-game test are still required before treating the mod as release-ready.
+This diagnostic hotfix keeps the backpack item, persistent 27-slot storage and wolf interactions, but temporarily disables the optional client renderer and its mixins while startup/world creation is tested. The item will not be rendered on the wolf's back in this build. Re-enable the renderer only after runtime verification.
