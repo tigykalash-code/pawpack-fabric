@@ -18,9 +18,13 @@ public final class PawPack implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        LOGGER.info("[PawPack] Starting server/common initialization");
         ModItems.register();
+        LOGGER.info("[PawPack] Registered backpack item");
         BackpackAttachments.register();
+        LOGGER.info("[PawPack] Registered backpack data attachments");
         WolfBackpackInteractions.register();
-        LOGGER.info("PawPack initialized");
+        LOGGER.info("[PawPack] Registered wolf interactions");
+        LOGGER.info("[PawPack] Initialization completed");
     }
 }
