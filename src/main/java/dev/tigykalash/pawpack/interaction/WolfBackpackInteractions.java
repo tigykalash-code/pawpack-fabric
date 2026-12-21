@@ -48,6 +48,12 @@ public final class WolfBackpackInteractions {
 
         // Equip either the plain backpack or a dyed one.
         if (held.is(ModItems.BACKPACK)) {
+            if (wolf.isBaby()) {
+                if (!level.isClientSide()) {
+                    message(player, "message.pawpack.baby");
+                }
+                return InteractionResult.SUCCESS;
+            }
             if (!wolf.isTame()) {
                 return InteractionResult.PASS;
             }
