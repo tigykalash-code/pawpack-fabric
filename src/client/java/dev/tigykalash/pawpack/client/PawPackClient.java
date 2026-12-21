@@ -2,7 +2,7 @@ package dev.tigykalash.pawpack.client;
 
 import dev.tigykalash.pawpack.client.render.WolfBackpackFeatureRenderer;
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityFeatureRendererRegistrationCallback;
+import net.fabricmc.fabric.api.client.rendering.v1.LivingEntityRenderLayerRegistrationCallback;
 import net.minecraft.client.renderer.entity.WolfRenderer;
 import net.minecraft.world.entity.EntityTypes;
 
