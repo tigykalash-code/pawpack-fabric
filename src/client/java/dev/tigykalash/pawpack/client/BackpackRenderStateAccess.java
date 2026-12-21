@@ -1,6 +1,8 @@
 package dev.tigykalash.pawpack.client;
 
+import net.minecraft.world.item.ItemStack;
+
 public interface BackpackRenderStateAccess {
-    boolean pawpack$hasBackpack();
-    void pawpack$setBackpack(boolean hasBackpack);
+    ItemStack pawpack$getBackpack();
+    void pawpack$setBackpack(ItemStack backpack);
 }
