@@ -18,6 +18,12 @@ public final class BackpackAttachments {
                     .persistent(Codec.BOOL)
     );
 
+    public static final AttachmentType<ItemStack> BACKPACK_STACK = AttachmentRegistry.create(
+            PawPack.id("backpack_stack"),
+            builder -> builder.initializer(() -> ItemStack.EMPTY)
+                    .persistent(ItemStack.OPTIONAL_CODEC)
+    );
+
     public static final AttachmentType<List<ItemStack>> CONTENTS = AttachmentRegistry.create(
             PawPack.id("backpack_contents"),
             builder -> builder.initializer(BackpackAttachments::emptyContents)
