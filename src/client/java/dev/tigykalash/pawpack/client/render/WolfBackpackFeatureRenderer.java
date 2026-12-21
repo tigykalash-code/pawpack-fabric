@@ -1,7 +1,7 @@
 package dev.tigykalash.pawpack.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.math.Axis;
+import org.joml.Matrix4f;
 import dev.tigykalash.pawpack.client.BackpackRenderStateAccess;
 import dev.tigykalash.pawpack.mixin.client.AdultWolfModelAccessor;
 import net.minecraft.client.Minecraft;
@@ -42,7 +42,7 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
         // This preserves the lateral X axis and front/back Z axis of the wolf.
         ((AdultWolfModelAccessor) (Object) adultWolfModel).pawpack$getUpperBody().translateAndRotate(poseStack);
         // Cancel the wolf body pivot's 90-degree X rotation so the bags stay upright.
-        poseStack.mulPose(Axis.XP.rotationDegrees(-90.0F));
+        poseStack.mulPose(new Matrix4f().rotationX((float) (-Math.PI / 2.0)));
         // Nudge the harness slightly to the wolf's right for a centered fit.
         poseStack.translate(0.04D, 0.0D, 0.0D);
         harnessState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
