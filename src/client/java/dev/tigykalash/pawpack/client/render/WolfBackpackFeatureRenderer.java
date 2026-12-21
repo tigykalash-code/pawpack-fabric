@@ -17,9 +17,20 @@ import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import org.joml.Matrix4f;
 
+/**
+ * Renders two miniature chest-shaped panniers on the wolf's flanks.
+ *
+ * The chests are rendered in NONE context so the item's GUI/fixed display
+ * transforms cannot rotate or squash the model a second time. Their world
+ * orientation and size are controlled entirely here.
+ */
 public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderState, WolfModel> {
-    private static final float SIDE_OFFSET = 0.31F;
-    private static final float PACK_SCALE = 0.36F;
+    // Distance from the wolf's centre to the centre of each side chest.
+    private static final float SIDE_OFFSET = 0.285F;
+    // The chest model is one block wide; this makes each pannier about 0.20 blocks.
+    private static final float PACK_SCALE = 0.205F;
+    private static final float PACK_Y_OFFSET = -0.075F;
+    private static final float PACK_Z_OFFSET = 0.025F;
 
     private final ItemModelResolver itemModelResolver;
 
@@ -45,23 +56,24 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
             return;
         }
 
-        // Render one miniature chest on each side of the wolf.
-        renderSidePack(poseStack, submitNodeCollector, lightCoords, backpack, -1.0F);
-        renderSidePack(poseStack, submitNodeCollector, lightCoords, backpack, 1.0F);
+        // Both sides use the exact same stack, including minecraft:dyed_color.
+        renderSideChest(poseStack, submitNodeCollector, lightCoords, backpack, -1.0F);
+        renderSideChest(poseStack, submitNodeCollector, lightCoords, backpack, 1.0F);
     }
 
-    private void renderSidePack(
+    private void renderSideChest(
             PoseStack poseStack,
             SubmitNodeCollector submitNodeCollector,
             int lightCoords,
             ItemStack backpack,
             float side
     ) {
-        ItemStackRenderState packState = new ItemStackRenderState();
+        ItemStackRenderState chestState = new ItemStackRenderState();
         itemModelResolver.appendItemLayers(
-                packState,
+                chestState,
                 backpack,
-                ItemDisplayContext.FIXED,
+                // Do not inherit the item's fixed-display rotation/scale.
+                ItemDisplayContext.NONE,
                 Minecraft.getInstance().level,
                 null,
                 0
@@ -70,25 +82,34 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
         poseStack.pushPose();
 
         if (getParentModel() instanceof AdultWolfModel adultWolfModel) {
-            // Follow the animated upper body so the chests stay attached while the wolf sits or moves.
             ModelPart upperBody = ((AdultWolfModelAccessor) (Object) adultWolfModel).pawpack$getUpperBody();
-            // Use the upper-body pivot and yaw, but intentionally ignore pitch and roll.
-            // This keeps each chest upright even while the wolf sits or bends.
-            poseStack.translate(upperBody.x / 16.0F, upperBody.y / 16.0F, upperBody.z / 16.0F);
+
+            // Follow only the body's pivot and heading. Ignoring pitch/roll
+            // keeps both chests upright and level when the wolf sits or moves.
+            poseStack.translate(
+                    upperBody.x / 16.0F,
+                    upperBody.y / 16.0F,
+                    upperBody.z / 16.0F
+            );
             if (upperBody.yRot != 0.0F) {
                 poseStack.mulPose(new Matrix4f().rotationY(upperBody.yRot));
             }
-            poseStack.translate(side * SIDE_OFFSET, -0.08D, 0.04D);
         } else {
-            // Safe fallback for baby wolf models.
-            poseStack.translate(side * SIDE_OFFSET, 0.04D, 0.04D);
+            // Fallback for a non-adult model; baby wolves cannot be equipped.
+            poseStack.translate(0.0D, 0.0D, 0.0D);
         }
 
-        // Turn the latch toward the outside of each flank.
-        float rotation = side > 0.0F ? (float) (-Math.PI / 2.0) : (float) (Math.PI / 2.0);
-        poseStack.mulPose(new Matrix4f().rotationY(rotation));
+        // Position each chest just outside the ribs, centred below the shoulders.
+        poseStack.translate(side * SIDE_OFFSET, PACK_Y_OFFSET, PACK_Z_OFFSET);
+
+        // The model's latch is on its front face: rotate it outward on each flank.
+        float outwardYaw = side > 0.0F
+                ? (float) (-Math.PI / 2.0)
+                : (float) (Math.PI / 2.0);
+        poseStack.mulPose(new Matrix4f().rotationY(outwardYaw));
+
         poseStack.scale(PACK_SCALE, PACK_SCALE, PACK_SCALE);
-        packState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
+        chestState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
         poseStack.popPose();
     }
 }
