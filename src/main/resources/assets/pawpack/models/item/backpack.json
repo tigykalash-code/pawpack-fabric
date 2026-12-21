@@ -1,8 +1,8 @@
 {
   "gui_light": "side",
   "textures": {
-    "body": "minecraft:block/birch_planks",
-    "lid": "minecraft:block/oak_planks",
+    "body": "minecraft:block/white_concrete",
+    "lid": "minecraft:block/white_concrete",
     "trim": "minecraft:block/spruce_planks",
     "lock": "minecraft:block/gold_block",
     "particle": "minecraft:block/oak_planks"
@@ -48,12 +48,12 @@
       "from": [0, 11, 0],
       "to": [16, 15, 16],
       "faces": {
-        "north": { "texture": "#lid" },
-        "south": { "texture": "#lid" },
-        "west": { "texture": "#lid" },
-        "east": { "texture": "#lid" },
-        "up": { "texture": "#lid" },
-        "down": { "texture": "#lid" }
+        "north": { "texture": "#lid", "tintindex": 0 },
+        "south": { "texture": "#lid", "tintindex": 0 },
+        "west": { "texture": "#lid", "tintindex": 0 },
+        "east": { "texture": "#lid", "tintindex": 0 },
+        "up": { "texture": "#lid", "tintindex": 0 },
+        "down": { "texture": "#lid", "tintindex": 0 }
       }
     },
     {
