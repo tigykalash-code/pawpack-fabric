@@ -7,9 +7,9 @@
     "LSL"
   ],
   "key": {
-    "L": { "item": "minecraft:leather" },
-    "C": { "item": "minecraft:chest" },
-    "S": { "item": "minecraft:string" }
+    "L": "minecraft:leather",
+    "C": "minecraft:chest",
+    "S": "minecraft:string"
   },
   "result": {
     "id": "pawpack:backpack",
