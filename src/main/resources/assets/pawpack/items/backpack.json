@@ -1,12 +1,125 @@
 {
   "model": {
-    "type": "minecraft:model",
-    "model": "pawpack:item/backpack",
-    "tints": [
+    "type": "minecraft:select",
+    "property": "minecraft:component",
+    "component": "minecraft:dyed_color",
+    "cases": [
       {
-        "type": "minecraft:dye",
-        "default": 11766618
+        "when": 16383998,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_white"
+        }
+      },
+      {
+        "when": 16039251,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_orange"
+        }
+      },
+      {
+        "when": 13061821,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_magenta"
+        }
+      },
+      {
+        "when": 3847130,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_light_blue"
+        }
+      },
+      {
+        "when": 16701501,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_yellow"
+        }
+      },
+      {
+        "when": 8439583,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_lime"
+        }
+      },
+      {
+        "when": 15961002,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_pink"
+        }
+      },
+      {
+        "when": 4673362,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_gray"
+        }
+      },
+      {
+        "when": 10329495,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_light_gray"
+        }
+      },
+      {
+        "when": 1481884,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_cyan"
+        }
+      },
+      {
+        "when": 8991416,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_purple"
+        }
+      },
+      {
+        "when": 3949738,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_blue"
+        }
+      },
+      {
+        "when": 8606770,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_brown"
+        }
+      },
+      {
+        "when": 6192150,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_green"
+        }
+      },
+      {
+        "when": 11546150,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_red"
+        }
+      },
+      {
+        "when": 1908001,
+        "model": {
+          "type": "minecraft:model",
+          "model": "pawpack:item/saddlebags_black"
+        }
       }
-    ]
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "pawpack:item/saddlebags_brown"
+    }
   }
 }
