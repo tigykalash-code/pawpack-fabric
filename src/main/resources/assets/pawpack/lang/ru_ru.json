@@ -1,0 +1,9 @@
+{
+  "item.pawpack.backpack": "Рюкзак для собаки",
+  "container.pawpack.backpack": "Рюкзак собаки",
+  "message.pawpack.not_owner": "Вы не владелец этой собаки.",
+  "message.pawpack.already_equipped": "На собаке уже есть рюкзак.",
+  "message.pawpack.equipped": "Рюкзак надет.",
+  "message.pawpack.not_empty": "Сначала освободите все 27 слотов рюкзака.",
+  "message.pawpack.removed": "Рюкзак снят."
+}

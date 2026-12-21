@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "LLL",
+    "LCL",
+    "LSL"
+  ],
+  "key": {
+    "L": { "item": "minecraft:leather" },
+    "C": { "item": "minecraft:chest" },
+    "S": { "item": "minecraft:string" }
+  },
+  "result": {
+    "id": "pawpack:backpack",
+    "count": 1
+  }
+}

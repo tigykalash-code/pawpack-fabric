@@ -1,0 +1,9 @@
+{
+  "item.pawpack.backpack": "Dog Backpack",
+  "container.pawpack.backpack": "Dog Backpack",
+  "message.pawpack.not_owner": "You do not own this wolf.",
+  "message.pawpack.already_equipped": "This wolf already has a backpack.",
+  "message.pawpack.equipped": "Backpack equipped.",
+  "message.pawpack.not_empty": "Empty all 27 backpack slots first.",
+  "message.pawpack.removed": "Backpack removed."
+}

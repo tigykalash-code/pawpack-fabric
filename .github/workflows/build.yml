@@ -27,20 +27,13 @@ jobs:
         with:
           gradle-version: "9.6.0"
 
-      - name: Extract project sources
-        run: |
-          set -euo pipefail
-          base64 --decode pawpack-fabric-source.tar.gz.base64 > /tmp/pawpack-fabric-source.tar.gz
-          tar -tzf /tmp/pawpack-fabric-source.tar.gz >/dev/null
-          tar -xzf /tmp/pawpack-fabric-source.tar.gz
-
       - name: Build mod
-        run: gradle --no-daemon -p pawpack-fabric clean build
+        run: gradle --no-daemon clean build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: pawpack-${{ github.sha }}
-          path: pawpack-fabric/build/libs/pawpack-*.jar
+          path: build/libs/pawpack-*.jar
           if-no-files-found: error
           retention-days: 14

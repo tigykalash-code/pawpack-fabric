@@ -1,23 +1,26 @@
 # PawPack
 
-Fabric mod for Minecraft 26.3: wearable storage backpack for tamed wolves.
+A Fabric mod for Minecraft 26.3 that adds a wearable 27-slot backpack to tamed wolves.
 
 ## Controls
-- Right-click a tamed wolf with the backpack to equip it.
-- Shift + right-click with an empty hand to open the 27-slot backpack.
-- Right-click with shears to remove an empty backpack.
-- Normal empty-hand right-click is left to vanilla (sit/stand).
 
-## Source and builds
-The Gradle project is stored in [pawpack-fabric-source.tar.gz.base64](pawpack-fabric-source.tar.gz.base64). Decode and extract it, then build with Java 25 and Gradle 9.6.0:
+- Right-click your tamed wolf while holding a backpack to equip it.
+- Shift + right-click with an empty hand to open the 27-slot backpack.
+- Right-click with shears to remove the backpack when all 27 slots are empty.
+- Empty-hand right-click without Shift is left to vanilla wolf sit/stand behaviour.
+
+## Build
+
+Requires Java 25. In the repository root, run:
 
 ```sh
-base64 --decode pawpack-fabric-source.tar.gz.base64 | tar -xz
-cd pawpack-fabric
 gradle --no-daemon clean build
 ```
 
-The GitHub Actions workflow validates and extracts the archive, builds the mod on pushes to `main`, pull requests, and manual dispatch, then publishes the JAR in the run's **Artifacts** section.
+The JAR is generated in `build/libs/`.
 
-## Project status
-Initial implementation snapshot. CI compilation and an in-game test are still required before considering this a release build.
+GitHub Actions builds the project on every push to `main`, pull request and manual dispatch. Download the JAR from the workflow run's **Artifacts** section.
+
+## Status
+
+Initial development implementation. CI compilation and an in-game test are still required before treating the mod as release-ready.
