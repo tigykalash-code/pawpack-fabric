@@ -6,6 +6,7 @@ import dev.tigykalash.pawpack.item.ModItems;
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents;
 import net.fabricmc.fabric.api.event.player.UseEntityCallback;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
@@ -88,8 +89,9 @@ public final class WolfBackpackInteractions {
             wolf.removeAttached(BackpackAttachments.EQUIPPED);
             wolf.removeAttached(BackpackAttachments.CONTENTS);
             ItemStack backpack = new ItemStack(ModItems.BACKPACK);
+            ServerLevel serverLevel = (ServerLevel) level;
             if (!player.getInventory().add(backpack)) {
-                wolf.spawnAtLocation(backpack);
+                wolf.spawnAtLocation(serverLevel, backpack);
             }
             message(player, "message.pawpack.removed");
             return InteractionResult.SUCCESS;
@@ -134,15 +136,15 @@ public final class WolfBackpackInteractions {
 
     private static void onEntityDeath(LivingEntity entity, DamageSource damageSource) {
         if (!(entity instanceof Wolf wolf)
-                || !wolf.getAttachedOrElse(BackpackAttachments.EQUIPPED, false)
-                || wolf.level().isClientSide()) {
+                || !(wolf.level() instanceof ServerLevel serverLevel)
+                || !wolf.getAttachedOrElse(BackpackAttachments.EQUIPPED, false)) {
             return;
         }
 
-        wolf.spawnAtLocation(new ItemStack(ModItems.BACKPACK));
+        wolf.spawnAtLocation(serverLevel, new ItemStack(ModItems.BACKPACK));
         for (ItemStack stack : wolf.getAttachedOrCreate(BackpackAttachments.CONTENTS)) {
             if (!stack.isEmpty()) {
-                wolf.spawnAtLocation(stack.copy());
+                wolf.spawnAtLocation(serverLevel, stack.copy());
             }
         }
         wolf.removeAttached(BackpackAttachments.EQUIPPED);
@@ -150,6 +152,6 @@ public final class WolfBackpackInteractions {
     }
 
     private static void message(Player player, String translationKey) {
-        player.displayClientMessage(Component.translatable(translationKey), true);
+        player.sendOverlayMessage(Component.translatable(translationKey));
     }
 }
