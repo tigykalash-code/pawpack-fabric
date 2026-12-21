@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_dye",
+  "category": "equipment",
+  "group": "pawpack_backpack",
+  "dye": "#minecraft:dyes",
+  "target": "pawpack:backpack",
+  "result": {
+    "id": "pawpack:backpack",
+    "count": 1
+  }
+}
