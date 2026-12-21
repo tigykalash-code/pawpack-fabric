@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "group": "pawpack_backpack",
+  "ingredients": [
+    "pawpack:backpack",
+    "minecraft:cyan_dye"
+  ],
+  "result": {
+    "id": "pawpack:backpack",
+    "count": 1,
+    "components": {
+      "minecraft:dyed_color": 1481884
+    }
+  }
+}
