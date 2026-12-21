@@ -19,6 +19,8 @@ gradle --no-daemon clean build
 
 The JAR is generated in `build/libs/`. GitHub Actions builds it on pushes to `main`, pull requests and manual dispatch; download the JAR from the run's **Artifacts** section.
 
-## Version 0.1.1
+## Version 0.1.2
 
-This diagnostic hotfix keeps the backpack item, persistent 27-slot storage and wolf interactions, but temporarily disables the optional client renderer and its mixins while startup/world creation is tested. The item will not be rendered on the wolf's back in this build. Re-enable the renderer only after runtime verification.
+Fixes the backpack crafting recipe for Minecraft 26.3 by using the current string-based ingredient format. The item, persistent 27-slot storage and wolf interactions remain enabled.
+
+The optional client renderer and its mixins are still temporarily disabled while their runtime behavior is tested. The backpack item will not be rendered on the wolf's back in this diagnostic build.
