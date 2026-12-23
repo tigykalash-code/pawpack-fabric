@@ -3,7 +3,6 @@ package dev.tigykalash.pawpack.client.render;
 import com.mojang.blaze3d.vertex.PoseStack;
 import dev.tigykalash.pawpack.client.BackpackRenderStateAccess;
 import dev.tigykalash.pawpack.client.model.DogSaddlebagsModel;
-import dev.tigykalash.pawpack.mixin.client.AdultWolfModelAccessor;
 import dev.tigykalash.pawpack.PawPack;
 import net.minecraft.client.model.animal.wolf.AdultWolfModel;
 import net.minecraft.client.model.animal.wolf.WolfModel;
