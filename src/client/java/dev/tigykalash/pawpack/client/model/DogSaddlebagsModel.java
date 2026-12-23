@@ -102,11 +102,11 @@ public final class DogSaddlebagsModel {
     public void setupAnim(WolfRenderState state) {
         if (state.isSitting) {
             this.root.setPos(0.0F, 18.0F, 0.0F);
-            this.root.xRot = 0.7853982F;
+            this.root.xRot = 0.0F;
         } else {
             this.root.setPos(0.0F, 14.0F, 2.0F);
-            // Requested 90-degree horizontal-axis (X) rotation.
-            this.root.xRot = 1.5707964F;
+            // Keep the long side of each pouch aligned horizontally with the wolf's body.
+            this.root.xRot = 0.0F;
         }
 
         // No vertical-axis rotation: yaw remains zero.
