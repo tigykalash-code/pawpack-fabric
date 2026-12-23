@@ -3,15 +3,14 @@
 Fabric mod for Minecraft 26.3. Adds a dyeable backpack with 27-slot storage to tamed adult wolves.
 
 ## Features
-- Equip only on tamed adult wolves. Puppies cannot wear backpacks.
-- Shift + right-click with an empty hand to open 27-slot storage.
-- Wolf-mounted display remains the twin side-pouch ModelPart design from the supplied model.
-- Inventory and held-item display is now a separate minimalist 3D chest-bag: one compact fabric body, a leather lid, a central strap, a small gold clasp and narrow side bindings.
-- The item preview uses its own 32x32 pixel-art atlas; it does not change the texture or geometry rendered on the wolf.
-- The body uses the same fixed 16-color dye system. The grayscale fabric tile keeps each color clean; leather, strap and clasp are not tinted.
-- Exactly 16 fixed dye recipes are retained. Re-dyeing replaces the old color; colors never mix.
+- Wolf-mounted side bags retain the existing ModelPart display.
+- Inventory and held-item model now uses the newly supplied `model (1)(1).bbmodel` and `texture.webp`.
+- The inventory item uses the submitted single-bag geometry: body, top flap and outer pocket.
+- The new texture is converted from WebP to PNG for Minecraft. The bag body UV islands are neutral grayscale so the selected dye color is not mixed with the source brown; flap and pocket retain their original brown/gold appearance.
+- The item has a dedicated GUI/hand display rotation and scale. These changes affect only the item in inventory/hand, not the model attached to the wolf.
+- Supports exactly the 16 standard Minecraft dye colors using fixed RGB recipes. Re-dyeing replaces the current color; colors are never mixed.
 - Remove with shears only when all 27 slots are empty.
 - Backpack contents and dye color are preserved on removal and on wolf death.
 
-## Item icon update (0.4.8)
-Replaced the handheld/inventory double-saddlebag icon with one small chest-shaped pouch. The item model has six cuboids for the body, flap, front strap, buckle and side bindings. Its separate 32x32 texture contains neutral grayscale fabric and untinted leather/gold detail tiles. The wolf-mounted ModelPart renderer and its entity texture are unchanged.
+## Inventory model update (0.4.9)
+Replaced only `assets/pawpack/models/item/backpack.json` and its item icon texture using the newly uploaded Blockbench model and WebP texture. The 3 Blockbench cuboids and all six source UV mappings on each cuboid are preserved. UV coordinates are scaled from Blockbench's 32x32 UV space to Minecraft's 16x16 model UV space. The texture's body UV islands are grayscale; only those six faces receive tint index 0. The flap and pocket remain naturally brown with their gold hardware.
