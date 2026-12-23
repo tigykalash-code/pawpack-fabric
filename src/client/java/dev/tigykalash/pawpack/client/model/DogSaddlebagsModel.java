@@ -51,9 +51,9 @@ public final class DogSaddlebagsModel {
         saddlebags.addOrReplaceChild(
                 "harness",
                 CubeListBuilder.create()
-                        .texOffs(25, 0)
+                        .texOffs(18, 20)
                         .addBox(-3.2F, -3.35F, 1.75F, 6.4F, 0.35F, 0.5F)
-                        .texOffs(25, 0)
+                        .texOffs(18, 20)
                         .addBox(-3.2F, -3.35F, -2.25F, 6.4F, 0.35F, 0.5F),
                 PartPose.ZERO
         );
@@ -62,7 +62,7 @@ public final class DogSaddlebagsModel {
         saddlebags.addOrReplaceChild(
                 "bag_left_fabric",
                 CubeListBuilder.create()
-                        .texOffs(0, 6)
+                        .texOffs(0, 0)
                         .addBox(3.0F, -1.0F, -3.0F, 2.8F, 3.3F, 6.0F),
                 PartPose.ZERO
         );
@@ -70,9 +70,9 @@ public final class DogSaddlebagsModel {
         saddlebags.addOrReplaceChild(
                 "bag_left_details",
                 CubeListBuilder.create()
-                        .texOffs(0, 0)
+                        .texOffs(0, 10)
                         .addBox(2.9F, -3.0F, -3.1F, 3.1F, 2.0F, 6.2F)
-                        .texOffs(0, 24)
+                        .texOffs(19, 0)
                         .addBox(5.6F, -0.7F, -1.7F, 0.8F, 2.2F, 3.4F),
                 PartPose.ZERO
         );
@@ -81,7 +81,7 @@ public final class DogSaddlebagsModel {
         saddlebags.addOrReplaceChild(
                 "bag_right_fabric",
                 CubeListBuilder.create()
-                        .texOffs(0, 6)
+                        .texOffs(0, 0)
                         .addBox(-5.8F, -1.0F, -3.0F, 2.8F, 3.3F, 6.0F),
                 PartPose.ZERO
         );
@@ -89,9 +89,9 @@ public final class DogSaddlebagsModel {
         saddlebags.addOrReplaceChild(
                 "bag_right_details",
                 CubeListBuilder.create()
-                        .texOffs(0, 0)
+                        .texOffs(0, 10)
                         .addBox(-6.0F, -3.0F, -3.1F, 3.1F, 2.0F, 6.2F)
-                        .texOffs(0, 24)
+                        .texOffs(19, 0)
                         .addBox(-6.4F, -0.7F, -1.7F, 0.8F, 2.2F, 3.4F),
                 PartPose.ZERO
         );
