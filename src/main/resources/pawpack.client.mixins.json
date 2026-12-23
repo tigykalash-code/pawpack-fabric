@@ -4,8 +4,7 @@
   "compatibilityLevel": "JAVA_25",
   "client": [
     "WolfRenderStateMixin",
-    "WolfRendererMixin",
-    "AdultWolfModelAccessor"
+    "WolfRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

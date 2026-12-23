@@ -1,53 +1,92 @@
 package dev.tigykalash.pawpack.client.render;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import org.joml.Matrix4f;
 import dev.tigykalash.pawpack.client.BackpackRenderStateAccess;
+import dev.tigykalash.pawpack.client.model.DogSaddlebagsModel;
 import dev.tigykalash.pawpack.mixin.client.AdultWolfModelAccessor;
-import net.minecraft.client.Minecraft;
+import dev.tigykalash.pawpack.PawPack;
 import net.minecraft.client.model.animal.wolf.AdultWolfModel;
 import net.minecraft.client.model.animal.wolf.WolfModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.WolfRenderState;
-import net.minecraft.client.renderer.item.ItemModelResolver;
-import net.minecraft.client.renderer.item.ItemStackRenderState;
-import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
+import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.DyedItemColor;
+import net.minecraft.resources.Identifier;
 
-/** Renders the Blockbench saddlebag model using the wolf upper-body pivot. */
+/**
+ * Renders PawPack's independently animated ModelPart saddlebags.
+ * The fabric parts receive the exact dyed RGB value; straps and leather
+ * details are submitted untinted.
+ */
 public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderState, WolfModel> {
-    private final ItemModelResolver itemModelResolver;
+    private static final Identifier TEXTURE =
+            PawPack.id("textures/entity/wolf/dog_saddlebags.png");
+    private static final RenderType RENDER_TYPE = RenderTypes.entityCutout(TEXTURE);
+    private static final int DEFAULT_BAG_COLOR = 0x835432;
 
-    public WolfBackpackFeatureRenderer(RenderLayerParent<WolfRenderState, WolfModel> parent, ItemModelResolver itemModelResolver) {
+    private final DogSaddlebagsModel model;
+
+    public WolfBackpackFeatureRenderer(
+            RenderLayerParent<WolfRenderState, WolfModel> parent,
+            DogSaddlebagsModel model
+    ) {
         super(parent);
-        this.itemModelResolver = itemModelResolver;
+        this.model = model;
     }
 
     @Override
-    public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, int lightCoords,
-                       WolfRenderState state, float yRot, float xRot) {
+    public void submit(
+            PoseStack poseStack,
+            SubmitNodeCollector submitNodeCollector,
+            int lightCoords,
+            WolfRenderState state,
+            float yRot,
+            float xRot
+    ) {
         ItemStack backpack = ((BackpackRenderStateAccess) state).pawpack$getBackpack();
-        if (backpack == null || backpack.isEmpty() || !(getParentModel() instanceof AdultWolfModel adultWolfModel)) {
+        if (backpack == null || backpack.isEmpty()
+                || !(getParentModel() instanceof AdultWolfModel)) {
             return;
         }
 
-        ItemStackRenderState harnessState = new ItemStackRenderState();
-        itemModelResolver.appendItemLayers(harnessState, backpack, ItemDisplayContext.NONE,
-                Minecraft.getInstance().level, null, 0);
+        this.model.setupAnim(state);
+        int rgb = DyedItemColor.getOrDefault(backpack, DEFAULT_BAG_COLOR);
+        int dyedArgb = 0xFF000000 | (rgb & 0x00FFFFFF);
 
         poseStack.pushPose();
-        // Blockbench pivot [0, 11, 2] maps to item-model centre [8, 8, 8].
-        // This preserves the lateral X axis and front/back Z axis of the wolf.
-        ((AdultWolfModelAccessor) (Object) adultWolfModel).pawpack$getUpperBody().translateAndRotate(poseStack);
-        // Cancel the wolf body pivot's 90-degree X rotation so the bags stay upright.
-        poseStack.mulPose(new Matrix4f().rotationX((float) (-Math.PI / 2.0)));
-        // Move the harness a little farther to the wolf's right before rotating it.
-        poseStack.translate(0.075D, 0.0D, 0.0D);
-        // Rotate the complete saddlebag model by 90 degrees around the vertical axis.
-        poseStack.mulPose(new Matrix4f().rotationY((float) (Math.PI / 2.0)));
-        harnessState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
+        // The ModelPart root owns the Gemini pivot and horizontal X pitch.
+        // There is deliberately no additional Y-axis rotation here.
+        this.model.root.translateAndRotate(poseStack);
+
+        // Leather/harness parts retain the source texture colors.
+        submitNodeCollector.submitModelPart(
+                this.model.harness, poseStack, RENDER_TYPE,
+                lightCoords, OverlayTexture.NO_OVERLAY, null, -1
+        );
+        submitNodeCollector.submitModelPart(
+                this.model.leftBagDetails, poseStack, RENDER_TYPE,
+                lightCoords, OverlayTexture.NO_OVERLAY, null, -1
+        );
+        submitNodeCollector.submitModelPart(
+                this.model.rightBagDetails, poseStack, RENDER_TYPE,
+                lightCoords, OverlayTexture.NO_OVERLAY, null, -1
+        );
+
+        // Only the two canvas pouch bodies receive the selected dye color.
+        submitNodeCollector.submitModelPart(
+                this.model.leftBagFabric, poseStack, RENDER_TYPE,
+                lightCoords, OverlayTexture.NO_OVERLAY, null, dyedArgb
+        );
+        submitNodeCollector.submitModelPart(
+                this.model.rightBagFabric, poseStack, RENDER_TYPE,
+                lightCoords, OverlayTexture.NO_OVERLAY, null, dyedArgb
+        );
+
         poseStack.popPose();
     }
 }
