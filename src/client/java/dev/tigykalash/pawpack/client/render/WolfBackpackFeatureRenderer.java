@@ -45,7 +45,8 @@ public final class WolfBackpackFeatureRenderer extends RenderLayer<WolfRenderSta
         poseStack.mulPose(new Matrix4f().rotationX((float) (-Math.PI / 2.0)));
         // Move the harness a little farther to the wolf's right before rotating it.
         poseStack.translate(0.075D, 0.0D, 0.0D);
-        // Gemini's model uses yaw = 0, so keep the bags aligned with the wolf's forward axis.
+        // Rotate the complete saddlebag model by 90 degrees around the vertical axis.
+        poseStack.mulPose(new Matrix4f().rotationY((float) (Math.PI / 2.0)));
         harnessState.submit(poseStack, submitNodeCollector, lightCoords, 0, 0);
         poseStack.popPose();
     }
